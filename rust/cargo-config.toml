@@ -1,0 +1,36 @@
+# Optional .cargo/config.toml baseline.
+# Keep registry, linker and target-specific settings in consuming repositories.
+#
+# If a repository includes this from its own .cargo/config.toml, Cargo loads
+# included files first and the repository-local .cargo/config.toml wins last.
+
+[alias]
+b = "build"
+c = "check"
+r = "run"
+rr = "run --release"
+t = "test"
+
+[build]
+incremental = true
+
+[cargo-new]
+vcs = "git"
+
+[env]
+# Here you can set environment variables for your builds
+RUST_BACKTRACE = "1"
+
+[term]
+color = 'auto'
+hyperlinks = true
+progress.term-integration = true
+progress.when = 'auto'
+progress.width = 80
+quiet = false
+unicode = true
+verbose = false
+
+[unstable]
+# https://blog.rust-lang.org/inside-rust/2026/08/18/reducing-target-dir-size-on-nightly/
+embed-metadata = false
